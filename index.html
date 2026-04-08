@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trick Zone Cc gen</title>
+    <style>
+        :root {
+            --bg-body: #050b18;
+            --container-bg: #0f172a;
+            --input-bg: #1e293b;
+            --blue-accent: #2563eb;
+            --text-dim: #94a3b8;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--white);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 12px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--blue-accent);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; margin-left: 20px; font-size: 13px; }
+
+        /* Joined UI for Laptop */
+        .main-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            background: var(--container-bg);
+            border-radius: 12px;
+            display: flex;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.7);
+            border: 1px solid #1e293b;
+        }
+
+        .input-side {
+            flex: 1;
+            padding: 40px;
+            border-right: 1px solid #1e293b;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .result-side {
+            flex: 1;
+            padding: 40px;
+            background: rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label { color: var(--blue-accent); font-weight: bold; font-size: 12px; text-transform: uppercase; margin-bottom: 5px; display: block; }
+
+        input, select, textarea {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid #334155;
+            color: var(--white);
+            border-radius: 6px;
+            padding: 14px;
+            outline: none;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus { border-color: var(--blue-accent); }
+
+        .row { display: flex; gap: 20px; }
+        .row > div { flex: 1; }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-gen { background: var(--blue-accent); color: white; margin-top: 10px; }
+        .btn-copy { background: #3b82f6; color: white; }
+
+        textarea {
+            height: 100%;
+            min-height: 280px;
+            font-family: monospace;
+            resize: none;
+            color: #10b981;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        footer a { color: var(--blue-accent); text-decoration: none; font-weight: bold; }
+
+        @media (max-width: 800px) {
+            .main-container { flex-direction: column; margin: 20px; }
+            .input-side { border-right: none; border-bottom: 1px solid #1e293b; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TRICK ZONE</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Tools</a>
+            <a href="#">News</a>
+            <a href="#">Get Help</a>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Input Section -->
+        <div class="input-side">
+            <div>
+                <label>BIN</label>
+                <input type="text" id="bin" placeholder="" maxlength="16">
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>MONTH</label>
+                    <select id="month">
+                        <option value="rnd">Random</option>
+                        <option value="01">01</option><option value="02">02</option>
+                        <option value="03">03</option><option value="04">04</option>
+                        <option value="05">05</option><option value="06">06</option>
+                        <option value="07">07</option><option value="08">08</option>
+                        <option value="09">09</option><option value="10">10</option>
+                        <option value="11">11</option><option value="12">12</option>
+                    </select>
+                </div>
+                <div>
+                    <label>YEAR</label>
+                    <select id="year">
+                        <option value="rnd">Random</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>CCV2</label>
+                    <input type="text" id="cvv" placeholder="" maxlength="4">
+                </div>
+                <div>
+                    <label>QUANTITY</label>
+                    <input type="number" id="qty" value="10">
+                </div>
+            </div>
+
+            <button class="btn btn-gen" onclick="generate()">Generate Cards</button>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-side">
+            <label>RESULT</label>
+            <textarea id="output" readonly placeholder=""></textarea>
+            <button class="btn btn-copy" onclick="copy()">Copy Output</button>
+        </div>
+    </div>
+
+    <footer>
+        Contract Owner <a href="https://t.me/TrickZoneAdmin" target="_blank">MR SHUVO AHAMMED</a><br>
+        © 2026 Dev by <a href="https://t.me/boost_help_zone04" target="_blank">"TRICK ZONE BOOST CENTER"</a>. All rights reserved.
+    </footer>
+
+    <script>
+        // Populate years 2026-2099
+        const ySelect = document.getElementById('year');
+        for (let i = 2026; i <= 2099; i++) {
+            let opt = document.createElement('option');
+            opt.value = i;
+            opt.text = i;
+            ySelect.add(opt);
+        }
+
+        function generate() {
+            const bin = document.getElementById('bin').value.replace(/\D/g, '');
+            const qty = document.getElementById('qty').value || 1;
+            const m = document.getElementById('month').value;
+            const y = document.getElementById('year').value;
+            const c = document.getElementById('cvv').value;
+
+            if (bin.length < 6) {
+                alert("Please enter a BIN!");
+                return;
+            }
+
+            let res = "";
+            for (let i = 0; i < qty; i++) {
+                let cc = bin;
+                while (cc.length < 15) cc += Math.floor(Math.random() * 10);
+                cc += getLuhn(cc);
+
+                let mm = (m === "rnd") ? String(Math.floor(Math.random() * 12) + 1).padStart(2, '0') : m;
+                let yy = (y === "rnd") ? Math.floor(Math.random() * (2099 - 2026 + 1)) + 2026 : y;
+                let cvv = (c === "") ? Math.floor(Math.random() * 899) + 100 : c;
+
+                res += `${cc}|${mm}|${yy}|${cvv}\n`;
+            }
+            document.getElementById('output').value = res;
+        }
+
+        function getLuhn(n) {
+            let s = 0;
+            for (let i = 0; i < n.length; i++) {
+                let d = parseInt(n.charAt(n.length - 1 - i));
+                if (i % 2 === 0) {
+                    d *= 2;
+                    if (d > 9) d -= 9;
+                }
+                s += d;
+            }
+            return (10 - (s % 10)) % 10;
+        }
+
+        function copy() {
+            const out = document.getElementById('output');
+            out.select();
+            document.execCommand('copy');
+            alert("Copied!");
+        }
+    </script>
+</body>
+</html>
